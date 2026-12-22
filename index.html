@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce9">
+  <title>BAIBAI's Birthday Palace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 首頁 -->
+  <section id="home" class="page active"> 
+    <div class="moon">☾</div>
+    <div id="home-stars"></div>
+
+    <div class="home-content">
+      <p class="small-title">A MAGICAL WORLD FOR YOU</p>
+      <h1>BAIBAI</h1>
+      <h2>Birthday Palace</h2>
+      <p>今天，妳是這個童話世界的主角。</p>
+
+      <button onclick="goToPage('wishes')">
+  開啟生日驚喜 ✧
+</button>
+
+      <div class="bottom-note">
+        Made with love ♡
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 星星祝福 -->
+  <section id="wishes" class="page">
+    <div class="section-content">
+      <p class="small-title">FIVE LITTLE WISHES</p>
+      <h2>星星收藏館 ✦</h2>
+      <p>點擊星星，收集給妳的祝福。</p>
+
+      <div class="star-container">
+
+  <button class="star-button" data-label="01" onclick="openWish(0)">
+    <span>✦</span>
+  </button>
+
+  <button class="star-button" data-label="02" onclick="openWish(1)">
+    <span>✧</span>
+  </button>
+
+  <button class="star-button" data-label="03" onclick="openWish(2)">
+    <span>✦</span>
+  </button>
+
+  <button class="star-button" data-label="04" onclick="openWish(3)">
+    <span>✧</span>
+  </button>
+
+  <button class="star-button" data-label="05" onclick="openWish(4)">
+    <span>✦</span>
+  </button>
+
+</div>
+
+      <p id="wish-counter">已收集 0 / 5 顆星星</p>
+
+      <div id="wish-message" class="message-box">
+        點擊上方的星星，看看藏在裡面的祝福。
+      </div>
+
+      <button class="next-button" onclick="goToPage('memories')">
+        前往回憶收藏館 →
+      </button>
+    </div>
+  </section>
+
+
+  <!-- 回憶相冊 -->
+  <section id="memories" class="page">
+    <div class="section-content">
+      <p class="small-title">OUR LITTLE MEMORIES</p>
+      <h2>回憶收藏館 ♡</h2>
+      <p>有些小小的瞬間，值得一直收藏。</p>
+
+      <div class="photo-grid">
+
+        <div class="photo-card" onclick="openMemory(0)">
+          <img src="images/photo1.jpg" alt="回憶一">
+          <p>萬聖節的回憶</p>
+        </div>
+
+        <div class="photo-card" onclick="openMemory(1)">
+          <img src="images/photo2.jpg" alt="回憶二">
+          <p>新一代見面的回憶</p>
+        </div>
+
+        <div class="photo-card" onclick="openMemory(2)">
+          <img src="images/photo3.jpg" alt="回憶三">
+          <p>在今天最重要的人</p>
+        </div>
+
+      </div>
+
+      <div id="memory-message" class="message-box">
+        點擊照片，看看藏在裡面的回憶。
+      </div>
+      <!-- 照片放大展示視窗 -->
+<div id="memory-modal" class="memory-modal"
+     onclick="closeMemory()">
+
+  <div class="memory-modal-content"
+       onclick="event.stopPropagation()">
+
+    <button class="memory-close"
+            onclick="closeMemory()">×</button>
+
+    <div class="memory-modal-heading">
+      <span>✦ A LITTLE MEMORY ✦</span>
+      <h2>珍藏的美好時光</h2>
+      <div class="memory-decoration">♡ ✧ ♡</div>
+    </div>
+
+    <div class="memory-photo-frame">
+      <img id="memory-large-image"
+           src=""
+           alt="回憶照片">
+    </div>
+
+    <div class="memory-caption">
+      <span>✧</span>
+      <p id="memory-large-text"></p>
+      <span>✧</span>
+    </div>
+
+    <div class="memory-modal-footer">
+      MADE WITH LOVE ♡ BAIBAI
+    </div>
+
+  </div>
+</div>
+
+      <button class="next-button" onclick="goToPage('final')">
+        前往最後的驚喜 →
+      </button>
+    </div>
+  </section>
+
+
+  <!-- 最後的生日驚喜 -->
+  <section id="final" class="page">
+    <div class="final-content">
+      <div class="cake">
+  <div class="candle" onclick="blowCandle()">
+  <span class="flame"></span>
+</div>
+  <div class="cake-top"></div>
+  <div class="cake-layer"></div>
+  <div class="cake-plate"></div>
+</div>
+<p id="candle-message">
+  點擊蠟燭，許下一個願望 ♡
+</p>
+
+      <p class="small-title">HAPPY BIRTHDAY</p>
+      <h1>Dear BAIBAI</h1>
+
+      <h2>生日快樂！♡</h2>
+
+      <p class="final-text">
+        願妳往後的每一天，<br>
+        都能遇見喜歡的風景，<br>
+        擁有值得珍藏的小小幸福。
+      </p>
+
+      <button onclick="showLetter()">
+        拆開最後一份禮物 💌
+      </button>
+
+      <div id="letter" class="letter hidden">
+        <h2>給白白的一封信</h2>
+        <p id="letter-content">
+          謝謝妳來到這個世界，也謝謝妳成為生活中一個特別的存在。
+
+          希望未來的妳，能夠一直保有喜歡的模樣，
+          勇敢追逐想要的事物。
+
+          生日快樂，願妳永遠被溫柔以待。♡
+
+          —— 一個偷偷準備驚喜的人
+        </p>
+      </div>
+
+      <p class="bottom-note">The End · But memories never end ✧</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
