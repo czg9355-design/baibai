@@ -65,9 +65,9 @@ function openWish(index) {
 // 點擊照片，開啟放大展示
 function openMemory(index) {
   const photos = [
-    "images/photo1.jpg",
-    "images/photo2.jpg",
-    "images/photo3.jpg"
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg"
   ];
 
   const modal = document.getElementById("memory-modal");
@@ -77,7 +77,7 @@ function openMemory(index) {
   image.src = photos[index];
   text.textContent = memories[index];
 
-    modal.classList.add("show");
+  modal.classList.add("show");
 }
 
 // 關閉照片展示
